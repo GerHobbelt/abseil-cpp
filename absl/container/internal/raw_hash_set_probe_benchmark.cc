@@ -15,6 +15,8 @@
 // Generates probe length statistics for many combinations of key types and key
 // distributions, all using the default hash function for swisstable.
 
+#ifndef PRINCIPIA
+
 #include "absl/profiling/benchmark.h"
 
 #include <algorithm>
@@ -588,3 +590,5 @@ int main(int argc, const char** argv) {
 
   return 0;
 }
+
+#endif

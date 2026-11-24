@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#ifndef PRINCIPIA
 #include "absl/random/internal/nanobenchmark.h"
 
 #include <cstddef>
@@ -86,3 +87,4 @@ int main(int argc, const char** argv) {
   absl::random_internal_nanobenchmark::RunAll(argc, argv);
   return 0;
 }
+#endif

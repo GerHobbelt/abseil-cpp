@@ -37,6 +37,7 @@
 // infinity. The largest finite float and double values are approximately
 // 3.40e+38 and 1.80e+308.
 
+#ifndef PRINCIPIA
 #include <cstdint>
 #include <cstdio>
 #include <optional>
@@ -196,3 +197,4 @@ int main(int argc, const char** argv) {
   }
   return 0;
 }
+#endif

@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#ifndef PRINCIPIA
 #include "absl/flags/parse.h"
 
 #include <stdlib.h>
@@ -1222,3 +1223,4 @@ TEST_F(ParseDeathTest, IsIndirectFlagExpansionEnabledWorks) {
 #endif // GTEST_HAS_DEATH_TEST
 
 }  // namespace
+#endif  // PRINCIPIA

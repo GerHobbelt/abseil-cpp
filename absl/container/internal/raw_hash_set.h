@@ -1979,7 +1979,7 @@ inline probe_seq<Group::kWidth> probe(const CommonFields& common, size_t hash) {
   return probe(ProbeCapacity{common.capacity()}, hash);
 }
 
-constexpr size_t kProbedElementIndexSentinel = ~size_t{};
+inline constexpr size_t kProbedElementIndexSentinel = ~size_t{};
 
 // Implementation detail of TransferUnprobedElementsToNextCapacity.
 // Tries to find the new index for an element with `hash` for growth to the next

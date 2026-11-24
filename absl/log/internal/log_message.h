@@ -56,7 +56,7 @@
 namespace absl {
 ABSL_NAMESPACE_BEGIN
 namespace log_internal {
-constexpr int kLogMessageBufferSize = 15000;
+inline constexpr int kLogMessageBufferSize = 15000;
 
 enum class StructuredStringType;
 
@@ -259,8 +259,8 @@ class LogMessage {
   }
 
   // Handle stream manipulators e.g. std::endl.
-  LogMessage& operator<<(std::ostream& (*absl_nonnull m)(std::ostream& os));
-  LogMessage& operator<<(std::ios_base& (*absl_nonnull m)(std::ios_base& os));
+  LogMessage& operator<<(std::ostream& (__cdecl *absl_nonnull m)(std::ostream& os));
+  LogMessage& operator<<(std::ios_base& (__cdecl *absl_nonnull m)(std::ios_base& os));
 
   // Literal strings.  This allows us to record C string literals as literals in
   // the logging.proto.Value.

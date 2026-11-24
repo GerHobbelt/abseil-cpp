@@ -14,6 +14,8 @@
 
 // SKIP_ABSL_INLINE_NAMESPACE_CHECK
 
+#ifndef PRINCIPIA
+
 #include <cstdio>
 #include <cstdlib>
 
@@ -30,3 +32,5 @@ int main(int argc, const char** argv) {
   printf("%zu\n", absl::Hash<int>{}(std::atoi(argv[1])));  // NOLINT
 	return 0;
 }
+
+#endif

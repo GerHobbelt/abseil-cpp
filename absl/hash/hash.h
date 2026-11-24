@@ -505,7 +505,7 @@ class HashState : public hash_internal::HashStateBase<HashState> {
   template <typename T>
   static HashState RunCombineUnorderedImpl(
       HashState state,
-      absl::FunctionRef<void(HashState, absl::FunctionRef<void(HashState&)>)>
+      std::function<void(HashState, absl::FunctionRef<void(HashState&)>)> const&
           f) {
     T& real_state = *static_cast<T*>(state.state_);
     real_state = T::RunCombineUnordered(
@@ -531,7 +531,7 @@ class HashState : public hash_internal::HashStateBase<HashState> {
   void (*combine_raw_)(void*, uint64_t);
   HashState (*run_combine_unordered_)(
       HashState state,
-      absl::FunctionRef<void(HashState, absl::FunctionRef<void(HashState&)>)>);
+      std::function<void(HashState, absl::FunctionRef<void(HashState&)>)> const&);
 };
 
 ABSL_NAMESPACE_END
